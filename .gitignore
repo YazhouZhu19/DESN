@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+data/
+runs/
+*.rawb
+*.rawb.gz
+*.npy
+*.npz
+*.mnc*
+*.pdf
+checkpoint
+model-*.index
+model-*.data-*
+model-*.meta

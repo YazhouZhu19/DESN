@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the DESN article when using this reconstruction."
+title: "DESN — Single-image MR denoising with a deep image prior"
+type: software
+repository-code: "https://github.com/YazhouZhu19/DESN"
+authors:
+  - family-names: Zhu
+    given-names: Yazhou
+    orcid: "https://orcid.org/0000-0002-7537-5945"
+preferred-citation:
+  type: article
+  title: "DESN: An unsupervised MR image denoising network with deep image prior"
+  authors:
+    - family-names: Zhu
+      given-names: Yazhou
+      orcid: "https://orcid.org/0000-0002-7537-5945"
+    - family-names: Pan
+      given-names: Xiang
+    - family-names: Lv
+      given-names: Tianxu
+    - family-names: Liu
+      given-names: Yuan
+    - family-names: Li
+      given-names: Lihua
+  journal: "Theoretical Computer Science"
+  volume: 880
+  year: 2021
+  start: 97
+  end: 110
+  doi: "10.1016/j.tcs.2021.06.005"
+  url: "https://doi.org/10.1016/j.tcs.2021.06.005"
