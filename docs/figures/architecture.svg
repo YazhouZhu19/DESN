@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="3000" height="1700" viewBox="0 0 1500 850" role="img" aria-labelledby="title desc">
+  <title id="title">DESN — An unsupervised MR image denoising network with deep image prior</title>
+  <desc id="desc">Landscape adaptation of Figure 1, Zhu et al., Theoretical Computer Science, 2021.
+    Read the encoder from left to right and the decoder from right to left.
+    The five vertical arrows carry features between equal spatial resolutions,
+    from 128 × 128 through 8 × 8. The 8 × 8 × 4 decoder map is upsampled
+    in five stages. The final convolution maps eight channels to one.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, "Liberation Sans", sans-serif; text-anchor: middle; font-size: 27px;
+             font-variant-numeric: tabular-nums; fill: #202938 }
+      .heading { font-size: 37px; font-weight: 700; text-anchor: start }
+      .label { font-weight: 700; font-size: 29px }
+      .size { font-size: 28px; font-weight: 600 }
+      .front { fill: #a5a9ae }
+      .side { fill: #81878e }
+      .top { fill: #d1d4d8 }
+      .rule { stroke: #d3d9e0; stroke-width: 2 }
+      .down { fill: #3763a9 }
+      .up { fill: #bf2329 }
+      .skip { fill: #929ba6 }
+      .conv { fill: #151e2b }
+      .key text { text-anchor: start; font-size: 26px }
+    </style>
+    <path id="down" class="down" d="M-33-7H7V-19L35 0 7 19V7H-33Z"/>
+    <path id="up" class="up" d="M33-7H-7V-19L-35 0-7 19V7H33Z"/>
+    <path id="conv" class="conv" d="M22-6H1V-16L-24 0 1 16V6H22Z"/>
+    <path id="skip" class="skip" d="M-6 0H6V107H17L0 139-17 107H-6Z"/>
+    <path id="plane" class="top" d="M-95 43-52-43H95L52 43Z"/>
+  </defs>
+  <rect width="1500" height="850" fill="white"/>
+  <g id="encoder">
+    <text class="heading" x="29" y="55">Encoder</text>
+    <path class="rule" d="M199 44H1470"/>
+    <g id="input">
+      <use xlink:href="#plane" transform="translate(151 207) scale(1.28 1.32)"/>
+      <text class="label" x="151" y="200">Input</text>
+      <text x="151" y="236">256×256×1</text>
+    </g>
+    <g id="enc-128">
+      <path class="top" d="M394 218l40-40h112l-40 40Z"/>
+      <path class="side" d="M506 218l40-40v32l-40 40Z"/>
+      <rect class="front" x="394" y="218" width="112" height="32"/>
+      <text class="size" x="470" y="101">128×128×8</text>
+    </g>
+    <g id="enc-64">
+      <path class="top" d="M631 203l34-34h104l-34 34Z"/>
+      <path class="side" d="M735 203l34-34v56l-34 34Z"/>
+      <rect class="front" x="631" y="203" width="104" height="56"/>
+      <text class="size" x="700" y="101">64×64×16</text>
+    </g>
+    <g id="enc-32">
+      <path class="top" d="M871 188l30-30h88l-30 30Z"/>
+      <path class="side" d="M959 188l30-30v83l-30 30Z"/>
+      <rect class="front" x="871" y="188" width="88" height="83"/>
+      <text class="size" x="930" y="101">32×32×32</text>
+    </g>
+    <g id="enc-16">
+      <path class="top" d="M1116 168l24-24h65l-24 24Z"/>
+      <path class="side" d="M1181 168l24-24v116l-24 24Z"/>
+      <rect class="front" x="1116" y="168" width="65" height="116"/>
+      <text class="size" x="1160" y="101">16×16×64</text>
+    </g>
+    <g id="enc-8">
+      <path class="top" d="M1359 141l18-18h45l-18 18Z"/>
+      <path class="side" d="M1404 141l18-18v164l-18 18Z"/>
+      <rect class="front" x="1359" y="141" width="45" height="164"/>
+      <text class="size" x="1390" y="101">8×8×128</text>
+    </g>
+    <g id="downsampling">
+      <use xlink:href="#down" x="323" y="209"/><text x="323" y="260">n=8</text>
+      <use xlink:href="#down" x="588" y="209"/><text x="588" y="260">n=16</text>
+      <use xlink:href="#down" x="821" y="209"/><text x="821" y="260">n=32</text>
+      <use xlink:href="#down" x="1051" y="209"/><text x="1051" y="260">n=64</text>
+      <use xlink:href="#down" x="1280" y="209"/><text x="1280" y="260">n=128</text>
+    </g>
+  </g>
+
+  <!-- The fifth skip maps 8 × 8 × 128 to 8 × 8 × 4. -->
+  <g id="skip-connections">
+    <text x="151" y="389" class="label">Skip connections</text>
+    <use xlink:href="#skip" x="470" y="315"/>
+    <use xlink:href="#skip" x="700" y="315"/>
+    <use xlink:href="#skip" x="930" y="315"/>
+    <use xlink:href="#skip" x="1160" y="315"/>
+    <use xlink:href="#skip" x="1390" y="315"/>
+  </g>
+  <g id="decoder">
+    <text class="heading" x="29" y="475">Decoder</text>
+    <g id="dec-8">
+      <path class="top" d="M1359 561l18-18h45l-18 18Z"/>
+      <path class="side" d="M1404 561l18-18v12l-18 18Z"/>
+      <rect class="front" x="1359" y="561" width="45" height="12"/>
+      <text class="size" x="1390" y="703">8×8×4</text>
+    </g>
+    <g id="dec-16">
+      <path class="top" d="M1116 489l24-24h65l-24 24Z"/>
+      <path class="side" d="M1181 489l24-24v162l-24 24Z"/>
+      <rect class="front" x="1116" y="489" width="65" height="162"/>
+      <text class="size" x="1160" y="703">16×16×132</text>
+    </g>
+    <g id="dec-32">
+      <path class="top" d="M871 510l30-30h88l-30 30Z"/>
+      <path class="side" d="M959 510l30-30v127l-30 30Z"/>
+      <rect class="front" x="871" y="510" width="88" height="127"/>
+      <text class="size" x="930" y="703">32×32×68</text>
+    </g>
+    <g id="dec-64">
+      <path class="top" d="M631 534l34-34h104l-34 34Z"/>
+      <path class="side" d="M735 534l34-34v83l-34 34Z"/>
+      <rect class="front" x="631" y="534" width="104" height="83"/>
+      <text class="size" x="700" y="703">64×64×36</text>
+    </g>
+    <g id="dec-128">
+      <path class="top" d="M401 550l36-36h103l-36 36Z"/>
+      <path class="side" d="M504 550l36-36v53l-36 36Z"/>
+      <rect class="front" x="401" y="550" width="103" height="53"/>
+      <text class="size" x="470" y="703">128×128×20</text>
+    </g>
+    <g id="dec-256">
+      <path class="top" d="M184 562l32-32h101l-32 32Z"/>
+      <path class="side" d="M285 562l32-32v24l-32 32Z"/>
+      <rect class="front" x="184" y="562" width="101" height="24"/>
+      <text class="size" x="250" y="703">256×256×8</text>
+    </g>
+    <g id="upsampling">
+      <use xlink:href="#up" x="1280" y="549"/><text x="1280" y="600">n=128</text>
+      <use xlink:href="#up" x="1051" y="549"/><text x="1051" y="600">n=64</text>
+      <use xlink:href="#up" x="821" y="549"/><text x="821" y="600">n=32</text>
+      <use xlink:href="#up" x="588" y="549"/><text x="588" y="600">n=16</text>
+      <use xlink:href="#up" x="358" y="549"/><text x="358" y="600">n=8</text>
+    </g>
+    <g id="output">
+      <use xlink:href="#conv" x="149" y="558"/>
+      <use xlink:href="#plane" transform="translate(68 558) scale(.55 .97)"/>
+      <text class="label" x="75" y="638">Output</text>
+      <text class="size" x="87" y="703">256×256×1</text>
+    </g>
+  </g>
+
+  <g id="legend" class="key">
+    <path class="rule" d="M29 747H1470"/>
+    <use xlink:href="#down" x="76" y="793"/><text x="125" y="802">Down sample</text>
+    <use xlink:href="#up" x="409" y="793"/><text x="458" y="802">Up sample</text>
+    <path class="skip" d="M663 787H700V778L729 793 700 808V799H663Z"/>
+    <text x="744" y="802">Skip connection</text>
+    <use xlink:href="#conv" x="1070" y="793"/><text x="1111" y="802">Conv2d 1×1×1, stride 1</text>
+  </g>
+</svg>
